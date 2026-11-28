@@ -32,6 +32,9 @@ jobs:
 
       - name: Check formatting
         run: dart format --output=none --set-exit-if-changed lib test  
+
+      - name: Simulate formatting failure
+        run: exit 1
       
   analyze:
     needs: dartFormat
