@@ -14,6 +14,8 @@ concurrency:
   cancel-in-progress: true
 env:
   APP_ENV: development
+  FLUTTER_VERSION: "3.44.1"
+  API_BASE_URL: ${{ vars.API_BASE_URL }}
 
 jobs:
   dartFormat:
@@ -26,7 +28,7 @@ jobs:
       - name: Set up Flutter
         uses: subosito/flutter-action@v2
         with:
-          flutter-version: '3.44.1'
+          flutter-version: ${{env.FLUTTER_VERSION}}
           cache: true
 
       - name: Install dependencies
@@ -47,7 +49,7 @@ jobs:
       - name: Set up Flutter
         uses: subosito/flutter-action@v2
         with:
-          flutter-version: '3.44.1'
+          flutter-version: ${{env.FLUTTER_VERSION}}
           cache: true
       - name: Install dependencies
         run: flutter pub get --enforce-lockfile
@@ -67,7 +69,7 @@ jobs:
       - name: Set up Flutter
         uses: subosito/flutter-action@v2
         with:
-          flutter-version: '3.44.1'
+          flutter-version: ${{env.FLUTTER_VERSION}}
           cache: true
       - name: Install dependencies
         run: flutter pub get --enforce-lockfile
@@ -75,14 +77,14 @@ jobs:
       - name: Run tests
         run: flutter test --coverage 
       - name: Print app environment
-        run: echo "APP_ENV=$APP_ENV"   
+        run: echo "API_BASE_URL=$API_BASE_URL"    
 
 
 
 
 
       # - name: Build APK
-      #   run: flutter build apk --debug
+      #   run: flutter build apk --dart-define=APP_ENV=$APP_ENV
 
       # - name: Upload APK
       #   uses: actions/upload-artifact@v4
