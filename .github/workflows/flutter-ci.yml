@@ -40,7 +40,7 @@ jobs:
       
   analyze:
     needs: dartFormat
-    # if: always()  Run analyze even if dartFormat fails
+    # if: always()  Run analyze even if (dependency job) dartFormat fails
     runs-on: ubuntu-latest
 
     steps:
