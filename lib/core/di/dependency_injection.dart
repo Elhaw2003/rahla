@@ -155,7 +155,7 @@ Future<void> setupGetIt() async {
     () => FavoritesCubit(favoritesRepo: getIt<FavoritesRepo>()),
   );
 
-  // Features - Users Booking
+  // Features - User Booking
   getIt.registerLazySingleton<UserBookingRepo>(
     () => UserBookingRepoImplementation(apiConsumer: getIt<ApiConsumer>()),
   );
